@@ -1,63 +1,86 @@
-import Image from "next/image";
+import Link from 'next/link'
+import Image from 'next/image'
+import OneSignalInit from './components/OneSignalInit';
+import TeamSubscribeButton from './components/TeamSubscribeButton';
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="min-h-screen bg-gradient-to-br from-[#002D72] via-[#001d4a] to-[#041E42] relative overflow-hidden">
+      <OneSignalInit />
+      
+      {/* Background decorative elements */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute -top-40 -right-40 w-96 h-96 bg-[#BF0D3E]/20 rounded-full blur-3xl"></div>
+        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-[#002D72]/40 rounded-full blur-3xl"></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-white/5 rounded-full blur-3xl"></div>
+      </div>
+
+      <main className="relative z-10 flex min-h-screen flex-col items-center justify-center px-6 py-16">
+        {/* Hero Section */}
+        <div className="text-center mb-12">
+          <div className="flex justify-center mb-6">
+            <Image
+              src="/mlb-logo.svg"
+              alt="MLB Logo"
+              width={120}
+              height={70}
+              className="drop-shadow-2xl"
+            />
+          </div>
+          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight">
+            MLB Notifications
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-lg text-white/70 max-w-md mx-auto">
+            Stay up to date with the latest scores, news, and updates from Major League Baseball.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+
+        {/* Subscribe Card */}
+        <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-8 border border-white/20 shadow-2xl mb-12 max-w-md w-full">
+          <h2 className="text-xl font-semibold text-white mb-2 text-center">Get MLB Updates</h2>
+          <p className="text-white/60 text-center mb-6">
+            Subscribe to receive push notifications for breaking news and highlights.
+          </p>
+          <div className="flex justify-center">
+            <TeamSubscribeButton
+              teamName="MLB"
+              tagKey="mlbnews"
+              logoSrc="/mlb-logo.svg"
+              buttonColor="#BF0D3E"
+              buttonHoverColor="#9a0a32"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
+        </div>
+
+        {/* Team Navigation */}
+        <div className="text-center">
+          <p className="text-white/50 text-sm uppercase tracking-widest mb-4">Choose Your Team</p>
+          <div className="flex flex-col sm:flex-row gap-4">
+            <Link href="/yankees">
+              <div className="group flex items-center gap-3 px-6 py-4 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20 hover:bg-white/20 hover:border-white/40 transition-all duration-300 hover:scale-105">
+                <Image
+                  src="/yankees-logo.svg"
+                  alt="Yankees"
+                  width={40}
+                  height={40}
+                  className="rounded"
+                />
+                <span className="text-white font-medium">New York Yankees</span>
+              </div>
+            </Link>
+            <Link href="/mets">
+              <div className="group flex items-center gap-3 px-6 py-4 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20 hover:bg-white/20 hover:border-white/40 transition-all duration-300 hover:scale-105">
+                <Image
+                  src="/mets-logo.svg"
+                  alt="Mets"
+                  width={40}
+                  height={40}
+                  className="rounded"
+                />
+                <span className="text-white font-medium">New York Mets</span>
+              </div>
+            </Link>
+          </div>
         </div>
       </main>
     </div>
